@@ -7,7 +7,7 @@
 PES University, Bengaluru (CGPA: 8.1/10), graduating **July 2027** • Seeking a 6-month internship starting **January 2027**.
 
 📍 Bengaluru, Karnataka | 📧 [chinmayigowda336@gmail.com](mailto:chinmayigowda336@gmail.com)  
-🔗 [LinkedIn](https://linkedin.com/in/chinmayi-c-gowda) · [GitHub](https://github.com/chinmayigowda336-bit) · [Tableau Public](https://public.tableau.com/app/profile/chinmayi.c.gowda)
+🔗 [LinkedIn](https://www.linkedin.com/in/chinmayicgowda/) · [GitHub](https://github.com/chinmayigowda336-bit) · [Tableau Public](https://public.tableau.com/app/profile/chinmayi.c.gowda)
 
 ---
 
