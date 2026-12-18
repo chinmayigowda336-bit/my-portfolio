@@ -15,8 +15,9 @@ PES University, Bengaluru (CGPA: 8.1/10), graduating **July 2027** • Seeking a
 
 1. **[CleanNode – Smart Public Toilet Monitoring System](https://github.com/chinmayigowda336-bit/cleannode-project)** *(Team Capstone · System Architecture, React Dashboard, Firebase Integration, Automated Backend/ML QA)*
 2. **[Selenium WebDriver QA Automation Suite](https://github.com/chinmayigowda336-bit/selenium-qa-automation)** *(5 Passing Browser Tests, Negative Validation, Bug Reports & Screenshots)*
-3. **[Netflix Content & Audience Analytics Dashboard](https://public.tableau.com/app/profile/chinmayi.c.gowda/viz/NetflixContentAudienceAnalyticsDahsboard/NetflixContentAudienceAnalyticsDashboard)** *(Tableau Public · [Documentation Repo](https://github.com/chinmayigowda336-bit/netflix-tableau-analytics))*
-4. **[E-Commerce Consumer Behavior & Revenue Analysis](https://github.com/chinmayigowda336-bit/ecommerce-sql-analysis)** *(SQL · 3-Table Relational Schema, ER Diagram & Verified Outputs)*
+3. **[Gym Membership & Operations Excel Dashboard](https://github.com/chinmayigowda336-bit/gym-excel-analytics)** *(Microsoft Excel · 1,444 Cleaned Transactions, 6 PivotTables, Interactive Slicers & KPI Dashboard)*
+4. **[Netflix Content & Audience Analytics Dashboard](https://public.tableau.com/app/profile/chinmayi.c.gowda/viz/NetflixContentAudienceAnalyticsDahsboard/NetflixContentAudienceAnalyticsDashboard)** *(Tableau Public · [Documentation Repo](https://github.com/chinmayigowda336-bit/netflix-tableau-analytics))*
+5. **[E-Commerce Consumer Behavior & Revenue Analysis](https://github.com/chinmayigowda336-bit/ecommerce-sql-analysis)** *(SQL · 3-Table Relational Schema, ER Diagram & Verified Outputs)*
 
 ---
 
