@@ -1,117 +1,707 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chinmayi C Gowda | Portfolio</title>
+  <title>Chinmayi C Gowda | Data Analytics &amp; QA Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1626;
+      --surface-hover: #162036;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(56, 189, 248, 0.42);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #34d399;
+      --radius: 14px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: #1f2937; background: #f8fafc; line-height: 1.6;
-      max-width: 860px; margin: 0 auto; padding: 40px 20px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.12), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
     }
-    header { border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; margin-bottom: 28px; }
-    h1 { font-size: 2rem; color: #0f172a; }
-    .role { font-size: 1.05rem; color: #475569; margin: 6px 0 12px; }
-    .links a {
-      display: inline-block; margin-right: 14px; color: #2563eb;
-      text-decoration: none; font-weight: 500;
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
     }
-    .links a:hover { text-decoration: underline; }
-    section { margin-bottom: 28px; }
-    h2 { font-size: 1.25rem; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 12px; }
-    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      background: #e2e8f0; color: #0f172a; padding: 4px 10px;
-      border-radius: 6px; font-size: 0.9rem; font-weight: 500;
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .card {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
-      padding: 16px; margin-bottom: 14px;
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
-    .card h3 { font-size: 1.05rem; color: #0f172a; }
-    .card a { color: #2563eb; text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
-    ul { padding-left: 18px; color: #334155; font-size: 0.95rem; }
+    .brand span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: var(--emerald);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 680px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    /* Quick Metrics Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      background: rgba(15, 22, 38, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section { padding: 54px 0 12px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      display: block;
+    }
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--border-hover); }
+    .filter-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    /* Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+    .project-card.hidden { display: none; }
+    .card-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .category-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(129, 140, 248, 0.14);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.28);
+    }
+    .ext-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .ext-link:hover { text-decoration: underline; }
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .project-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .project-card li { margin-bottom: 6px; }
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .tech-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(148, 163, 184, 0.08);
+      color: #cbd5e1;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .skill-box h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-pill {
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Credentials / Education */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .info-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .info-meta { color: var(--accent); font-size: 0.86rem; font-weight: 600; margin-bottom: 10px; }
+    .info-desc { color: var(--muted); font-size: 0.9rem; }
+
+    /* Contact / Footer */
+    .contact-banner {
+      margin-top: 54px;
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 32px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .contact-banner h2 { font-size: 1.45rem; margin-bottom: 4px; }
+    .contact-banner p { color: var(--muted); font-size: 0.95rem; }
+    .copy-feedback {
+      font-size: 0.82rem;
+      color: var(--emerald);
+      margin-left: 8px;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Hi, I'm Chinmayi C Gowda</h1>
-    <p class="role">Final-Year BCA Student at PES University, Bengaluru (CGPA: 8.1/10) · Data Analytics &amp; Software QA</p>
-    <div class="links">
-      <a href="mailto:chinmayigowda336@gmail.com">Email</a>
-      <a href="https://linkedin.com/in/chinmayi-c-gowda" target="_blank">LinkedIn</a>
-      <a href="https://github.com/chinmayigowda336-bit" target="_blank">GitHub</a>
-      <a href="https://public.tableau.com/app/profile/chinmayi.c.gowda" target="_blank">Tableau Public</a>
-    </div>
-  </header>
 
-  <section>
-    <h2>About Me</h2>
-    <p>
-      Final-year BCA student at PES University with coursework and project experience in SQL, Tableau, Python, and software testing.
-      Currently seeking a 6-month technical internship starting January 2027 in Data Analytics or QA Automation.
-    </p>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <div class="skills">
-      <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Tableau</span>
-      <span class="tag">Excel</span><span class="tag">Java</span><span class="tag">HTML / CSS / JS</span>
-      <span class="tag">Selenium WebDriver</span><span class="tag">Postman</span><span class="tag">Manual Testing</span>
-      <span class="tag">Git &amp; GitHub</span><span class="tag">Firebase</span><span class="tag">React</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
-
-    <div class="card">
-      <div class="card-top">
-        <h3>CleanNode – Smart Public Toilet Monitoring System</h3>
-        <a href="https://github.com/chinmayigowda336-bit/cleannode-project" target="_blank">GitHub ↗</a>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Chinmayi <span>C Gowda</span></a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </div>
-      <ul>
-        <li>IoT + Random Forest ML capstone using ESP32 sensor simulation, MQTT, FastAPI, Firebase, React, and Kotlin.</li>
-        <li>Includes structured QA test cases and an automated backend/ML test suite.</li>
-      </ul>
     </div>
+  </nav>
 
-    <div class="card">
-      <div class="card-top">
-        <h3>Netflix Content &amp; Audience Analytics Dashboard</h3>
-        <a href="https://public.tableau.com/app/profile/chinmayi.c.gowda/viz/NetflixContentAudienceAnalyticsDahsboard/NetflixContentAudienceAnalyticsDashboard" target="_blank">Live Dashboard ↗</a>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        Available for 6-Month Internship · Starting Jan 2027
       </div>
-      <ul>
-        <li>Interactive Tableau dashboard analyzing 6,000+ Netflix titles across release years, types, and ratings.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <h3>E-Commerce Consumer Behavior Analysis (SQL)</h3>
+      <h1>
+        Turning raw data &amp; code into<br>
+        <span class="gradient-text">actionable insights &amp; reliable systems.</span>
+      </h1>
+      <p class="hero-sub">
+        Final-year <strong>BCA student at PES University, Bengaluru (CGPA: 8.1/10)</strong> with hands-on experience in
+        <strong>SQL, Tableau, Python, IoT &amp; ML Systems, and QA Automation</strong>. Looking to contribute to Data Analytics,
+        Business Intelligence, or Software Testing teams starting January 2027.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">Explore Projects ↓</a>
+        <a href="https://public.tableau.com/app/profile/chinmayi.c.gowda" target="_blank" class="btn btn-secondary">Tableau Public ↗</a>
+        <a href="https://github.com/chinmayigowda336-bit" target="_blank" class="btn btn-secondary">GitHub ↗</a>
+        <a href="https://linkedin.com/in/chinmayi-c-gowda" target="_blank" class="btn btn-secondary">LinkedIn ↗</a>
       </div>
-      <ul>
-        <li>3-table relational schema (customers, products, orders) analyzing category revenue, VIP buyers, and dead stock via JOIN, GROUP BY, and HAVING.</li>
-      </ul>
-    </div>
 
-    <div class="card">
-      <div class="card-top">
-        <h3>Software Testing Practicals</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">8.1 / 10</div>
+          <div class="stat-label">BCA CGPA · PES University</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">6,000+</div>
+          <div class="stat-label">Records Analyzed in Tableau</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">7 / 7</div>
+          <div class="stat-label">Passing CleanNode API &amp; ML Tests</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">SQL Cert</div>
+          <div class="stat-label">HackerRank SQL (Basic)</div>
+        </div>
       </div>
-      <ul>
-        <li>Executed manual test cases, automated login/forms with Selenium WebDriver, and validated REST APIs using Postman.</li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <h2>Certifications</h2>
-    <p>HackerRank SQL (Basic) Certification</p>
-  </section>
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">// Featured Work</span>
+          <h2>Projects</h2>
+        </div>
+        <div class="filter-bar" role="tablist">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="data">Data &amp; BI</button>
+          <button class="filter-btn" data-filter="iot">IoT &amp; ML</button>
+          <button class="filter-btn" data-filter="qa">QA Automation</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card" data-tags="iot qa">
+          <div>
+            <div class="card-badge-row">
+              <span class="category-badge">Capstone · IoT &amp; ML</span>
+              <a href="https://github.com/chinmayigowda336-bit/cleannode-project" target="_blank" class="ext-link">GitHub ↗</a>
+            </div>
+            <h3>CleanNode – Smart Public Toilet Monitoring System</h3>
+            <ul>
+              <li>Built a condition-driven IoT monitoring system using ESP32 sensor simulation, MQTT telemetry streaming, and a Python Random Forest model to score facility cleanliness.</li>
+              <li>Integrated Firebase Realtime Database with a React Admin Dashboard and Kotlin Android app.</li>
+              <li>Authored a structured QA matrix (<code>QA_TEST_CASES.md</code>) and 7 automated FastAPI/ML <code>unittest</code> checks.</li>
+            </ul>
+          </div>
+          <div class="tech-row">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">Random Forest</span>
+            <span class="tech-chip">MQTT</span>
+            <span class="tech-chip">Firebase</span>
+            <span class="tech-chip">React</span>
+            <span class="tech-chip">FastAPI</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card" data-tags="data">
+          <div>
+            <div class="card-badge-row">
+              <span class="category-badge">Tableau BI</span>
+              <a href="https://public.tableau.com/app/profile/chinmayi.c.gowda/viz/NetflixContentAudienceAnalyticsDahsboard/NetflixContentAudienceAnalyticsDashboard" target="_blank" class="ext-link">Live Viz ↗</a>
+            </div>
+            <h3>Netflix Content &amp; Audience Analytics Dashboard</h3>
+            <ul>
+              <li>Designed and published an interactive Tableau dashboard analyzing 6,000+ Netflix titles across release years, types, and maturity ratings.</li>
+              <li>Identified Movie catalog dominance (4,265 Movies vs. 1,969 TV Shows) and the 2019 peak expansion trend.</li>
+              <li>Added interactive cross-filtering to slice historical growth and rating distributions dynamically.</li>
+            </ul>
+          </div>
+          <div class="tech-row">
+            <span class="tech-chip">Tableau Public</span>
+            <span class="tech-chip">Data Storytelling</span>
+            <span class="tech-chip">Calculated Fields</span>
+            <span class="tech-chip">Cross-Filtering</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card" data-tags="data">
+          <div>
+            <div class="card-badge-row">
+              <span class="category-badge">SQL Analytics</span>
+              <a href="https://github.com/chinmayigowda336-bit/ecommerce-sql-analysis" target="_blank" class="ext-link">GitHub ↗</a>
+            </div>
+            <h3>E-Commerce Consumer Behavior &amp; Revenue Analysis</h3>
+            <ul>
+              <li>Modeled a normalized 3-table relational schema (<code>customers</code>, <code>products</code>, <code>orders</code>) for transactional retail reporting.</li>
+              <li>Executed multi-table <code>JOIN</code>, <code>GROUP BY</code>, and <code>HAVING</code> queries to surface top revenue categories and high-value repeat customers.</li>
+              <li>Detected zero-order dead stock SKUs using <code>LEFT JOIN ... WHERE IS NULL</code> anti-joins.</li>
+            </ul>
+          </div>
+          <div class="tech-row">
+            <span class="tech-chip">SQL</span>
+            <span class="tech-chip">MySQL / SQLite</span>
+            <span class="tech-chip">JOINs &amp; HAVING</span>
+            <span class="tech-chip">Schema Design</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card" data-tags="qa">
+          <div>
+            <div class="card-badge-row">
+              <span class="category-badge">Software Testing</span>
+              <a href="https://github.com/chinmayigowda336-bit/cleannode-project/blob/main/QA_TEST_CASES.md" target="_blank" class="ext-link">Test Matrix ↗</a>
+            </div>
+            <h3>Web UI &amp; REST API QA Automation Practicals</h3>
+            <ul>
+              <li>Authored and executed structured manual test cases covering valid, invalid, and boundary input scenarios.</li>
+              <li>Automated browser login and form-filling workflows using Selenium WebDriver.</li>
+              <li>Validated REST endpoints, HTTP status codes (200, 400, 401, 403, 404), and JSON payloads via Postman.</li>
+            </ul>
+          </div>
+          <div class="tech-row">
+            <span class="tech-chip">Selenium WebDriver</span>
+            <span class="tech-chip">Postman</span>
+            <span class="tech-chip">Manual Testing</span>
+            <span class="tech-chip">SDLC / STLC</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">// Capabilities</span>
+          <h2>Technical Skills</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Programming &amp; Querying</h3>
+          <div class="pill-list">
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Java</span>
+            <span class="skill-pill">C</span>
+            <span class="skill-pill">Kotlin</span>
+            <span class="skill-pill">HTML / CSS / JS</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Data &amp; Business Intelligence</h3>
+          <div class="pill-list">
+            <span class="skill-pill">Tableau</span>
+            <span class="skill-pill">Tableau Public</span>
+            <span class="skill-pill">Microsoft Excel</span>
+            <span class="skill-pill">MySQL</span>
+            <span class="skill-pill">Data Storytelling</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Quality Assurance &amp; Testing</h3>
+          <div class="pill-list">
+            <span class="skill-pill">Manual Testing</span>
+            <span class="skill-pill">Test Case Design</span>
+            <span class="skill-pill">Selenium WebDriver</span>
+            <span class="skill-pill">Postman (REST API)</span>
+            <span class="skill-pill">SDLC / STLC</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Platforms &amp; Tools</h3>
+          <div class="pill-list">
+            <span class="skill-pill">Git &amp; GitHub</span>
+            <span class="skill-pill">Firebase</span>
+            <span class="skill-pill">React</span>
+            <span class="skill-pill">MQTT</span>
+            <span class="skill-pill">DBMS &amp; Cloud Basics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">// Background</span>
+          <h2>Education &amp; Certifications</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <div class="info-meta">PES University, Bengaluru · Expected Jul 2027 · CGPA: 8.1 / 10</div>
+          <p class="info-desc">
+            Coursework: Database Management Systems, Storytelling with Data, Software Testing &amp; Automation,
+            Python Programming, Java Technologies, Artificial Intelligence, Cloud Technology, IoT Application Development, DSA.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Certifications &amp; Pre-University</h3>
+          <div class="info-meta">HackerRank SQL (Basic) Certified</div>
+          <p class="info-desc">
+            • <strong>HackerRank SQL (Basic)</strong> — Verified relational querying certification.<br>
+            • <strong>Pre-University (PUC, 2022–2024)</strong> — Science (PCMB), 81.5%.<br>
+            • <strong>Languages:</strong> English (Fluent), Kannada (Native / Fluent).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-banner">
+        <div>
+          <h2>Let’s Connect</h2>
+          <p>Seeking a 6-month Bengaluru / Remote internship starting January 2027.</p>
+        </div>
+        <div class="cta-row" style="margin-bottom: 0;">
+          <a href="mailto:chinmayigowda336@gmail.com" class="btn btn-primary">Email Me</a>
+          <button id="copyEmailBtn" class="btn btn-secondary" type="button">Copy Email</button>
+          <span id="copyFeedback" class="copy-feedback">Copied!</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Built by Chinmayi C Gowda · Bengaluru, Karnataka · +91 9986661039
+    </div>
+  </footer>
+
+  <script>
+    // Interactive Project Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-filter');
+
+        projectCards.forEach((card) => {
+          const tags = card.getAttribute('data-tags') || '';
+          if (target === 'all' || tags.includes(target)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copy Email Action
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const feedback = document.getElementById('copyFeedback');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('chinmayigowda336@gmail.com');
+        feedback.style.display = 'inline';
+        setTimeout(() => { feedback.style.display = 'none'; }, 2000);
+      } catch {
+        window.location.href = 'mailto:chinmayigowda336@gmail.com';
+      }
+    });
+  </script>
 </body>
 </html>
