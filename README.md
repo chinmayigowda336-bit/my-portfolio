@@ -23,3 +23,4 @@ PES University, Bengaluru (CGPA: 8.1/10), graduating **July 2027** • Seeking a
 
 ## Certifications
 * **HackerRank SQL (Basic) Certification**
+* **Kaggle Python Certificate of Completion** *(Dec 2026)*
