@@ -45,7 +45,7 @@ Designed a normalized 3-table relational SQL schema (`customers`, `products`, `o
 ## Technical Skills
 - **Programming & Querying:** Python, SQL (MySQL / SQLite), Java, C, HTML, CSS, JavaScript
 - **Data & BI:** Microsoft Excel (PivotTables, Slicers, `GETPIVOTDATA`, Conditional Formatting), Tableau Public
-- **Testing & QA:** Manual Testing, Test Case Design, Selenium WebDriver, Postman (REST API), `unittest`, SDLC, STLC
+- **Testing & QA:** Manual Testing, Test Case Design, Selenium WebDriver, REST API Testing, `unittest`, SDLC, STLC
 - **Tools & Platforms:** Git, GitHub, Firebase, React, MQTT
 
 ---
