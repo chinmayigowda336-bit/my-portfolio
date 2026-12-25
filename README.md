@@ -26,7 +26,7 @@ Contributed to system architecture, the React admin dashboard, and Firebase Real
 
 ### 2. Selenium WebDriver QA Automation Suite
 🔗 [GitHub Repository](https://github.com/chinmayigowda336-bit/selenium-qa-automation)  
-Automated 5 live Chrome browser tests in Python and Selenium WebDriver covering valid login, locked-out negative validation, price sorting, end-to-end checkout, and blank postal code validation—complete with test cases, defect reports, and execution screenshots.
+Automated 10 live Chrome browser tests in Python and Selenium WebDriver covering login, invalid/empty auth validation, price sorting, cart add/remove, end-to-end checkout, missing field checks, and logout—complete with test cases, defect reports, failure screenshots, and an HTML test execution report.
 
 ### 3. Gym Membership & Operations Excel Dashboard
 🔗 [GitHub Repository](https://github.com/chinmayigowda336-bit/gym-excel-analytics)  
